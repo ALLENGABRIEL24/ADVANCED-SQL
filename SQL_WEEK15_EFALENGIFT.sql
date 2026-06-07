@@ -1,0 +1,52 @@
+--Select *
+--From EmployeeSalary
+--select EmployeeID, Salary,(select AVG(Salary) from EmployeeSalary) as AllAvgSalary
+--From EmployeeSalary
+--select EmployeeID, Salary, AVG(Salary) over () as AllAvgSalary
+--From EmployeeSalary
+--select a.EmployeeID, AllAvgSalary
+--From (select EmployeeID, Salary, AVG(Salary) over () as AllAvgSalary
+--      From EmployeeSalary) a
+--select EmployeeID, JobTitle, Salary
+--From EmployeeSalary
+--Where EmployeeID in (
+--        Select EmployeeID
+--        From EmployeeDemographics
+--        Where Age > 30)
+--select *
+--From #temp_Employee
+--INSERT INTO #temp_Employee VALUES (
+--'1001', 'HR', '4500'
+--)
+--INSERT INTO #temp_Employee
+--SELECT *
+--FROM  [SQL Tutorial Class]..EmployeeSalary
+--DROP TABLE IF EXISTS #Temp_Employee3
+--CREATE TABLE #temp_Employee3
+--(JobTitle varchar(50),
+-- EmployeesPerJob int,
+-- AvgAge int,
+-- AvgSalary int
+-- ) ;
+
+--INSERT INTO #temp_Employee3
+--SELECT JobTitle, Count(JobTitle), Avg(Age), Avg(salary)
+--From [SQL Tutorial Class]..EmployeeDemographics emp
+--JOIN [SQL Tutorial Class]..EmployeeSalary sal
+--ON emp.EmployeeID = sal.EmployeeID
+--group by JobTitle
+--select *
+--from #temp_Employee3
+--WITH CTE_Emloyee as 
+--(select firstname, lastname, gender, salary,
+--count(gender) over (partition by gender) as Totalgender,
+--AVG(salary) over (partition by gender) as AvgSalary
+--From [SQL Tutorial Class]..EmployeeDemographics emp
+--JOIN [SQL Tutorial Class]..EmployeeSalary sal
+--     ON emp.EmployeeID = sal.EmployeeID
+--Where Salary > '45000'
+--)
+--Select FirstName, AvgSalary
+--From CTE_Emloyee
+
+
